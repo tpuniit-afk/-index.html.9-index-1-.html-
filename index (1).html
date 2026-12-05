@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order Form</title>
+<style>
+:root{--bg:#f6f3fa;--card:#fff;--ink:#22182e;--muted:#6d6579;--line:#ddd5e8;--brand:#6a1b9a;--err:#b3261e;--ok:#1b7a3d;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151019;--card:#201829;--ink:#f1ebf8;--muted:#a99fb8;--line:#3a2e48;--brand:#b57be0;--err:#ff8a80;--ok:#6fd69a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151019;--card:#201829;--ink:#f1ebf8;--muted:#a99fb8;--line:#3a2e48;--brand:#b57be0;--err:#ff8a80;--ok:#6fd69a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.4rem;margin:8px 0 2px}.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1rem;margin:0 0 12px}
+label.l{display:block;font-size:.88rem;font-weight:600;margin:12px 0 5px}
+label.l:first-of-type{margin-top:0}
+input[type=text],input[type=tel],input[type=month],input[type=date],input[type=file],select,textarea{width:100%;padding:12px;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row label.l{margin-top:12px}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.pay-opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;cursor:pointer;font-weight:500}
+.pay-opt input{margin-top:3px;accent-color:var(--brand)}
+.pay-opt:has(input:checked){border-color:var(--brand);background:var(--bg)}
+.pay-opt small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+#payBox{display:none;border:1px dashed var(--brand);border-radius:8px;padding:12px;margin:0 0 10px}
+#payBox.show{display:block}
+.main,a.main{display:block;width:100%;padding:14px;font-size:1.05rem;font-weight:700;color:#fff;background:var(--brand);border:0;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none}
+.main:disabled{opacity:.5;cursor:not-allowed}
+.ghost{padding:11px 18px;border-radius:8px;font-size:1rem;border:1px solid var(--brand);background:transparent;color:var(--brand);cursor:pointer}
+.msg{margin:12px 0 0;font-size:.92rem;min-height:1.2em}.msg.err{color:var(--err)}
+.view{display:none}.view.on{display:block}
+.qr{text-align:center;margin:0 0 12px}
+.qr img{width:240px;max-width:100%;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.qr .nm{font-weight:700;margin:8px 0 2px}
+.ghost.dl{display:inline-block;text-decoration:none;margin-top:10px}
+.done{text-align:center}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:2rem;line-height:64px;margin:6px auto 10px}
+.ol{list-style:none;padding:0;margin:10px 0 0;text-align:left}
+.ol li{padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font-size:.92rem}
+.am{margin-top:10px;font-size:.92rem}.red{color:#d00000;font-weight:700}
+.ol small{display:block;color:var(--muted);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="vForm" class="view on">
+  <h1>Order details</h1>
+  <p class="sub">Apna address aur payment option bharein, phir Place order dabayein.</p>
+  <p class="sub" id="myCnt" style="color:var(--brand);font-weight:600"></p>
+  <form id="f" novalidate onsubmit="return false">
+    <div class="card"><h2>Contact</h2>
+      <label class="l" for="orderNumber">Order number</label><input id="orderNumber" type="text" autocomplete="off">
+      <label class="l" for="name">Full name</label><input id="name" type="text" autocomplete="name">
+      <label class="l" for="contact">Mobile number</label><input id="contact" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit number" autocomplete="tel-national">
+    </div>
+    <div class="card"><h2>Delivery address</h2>
+      <label class="l" for="pincode">Pincode</label><input id="pincode" type="tel" inputmode="numeric" maxlength="6" placeholder="6 digit pincode" autocomplete="postal-code">
+      <div class="row">
+        <div><label class="l" for="city">City</label><input id="city" type="text" autocomplete="address-level2"></div>
+        <div><label class="l" for="state">State</label><select id="state"><option value="">Select state</option></select></div>
+      </div>
+      <label class="l" for="house">House no. / Building name</label><input id="house" type="text" autocomplete="address-line1">
+      <label class="l" for="road">Road name / Area / Colony</label><input id="road" type="text" autocomplete="address-line2">
+    </div>
+    <div class="card"><h2>Payment</h2>
+      <label class="pay-opt"><input type="radio" name="pay" value="ONLINE"><span>Online payment<small>Razorpay se UPI / Card / Netbanking se pay karein</small></span></label>
+      <div id="payBox">
+        <a class="main" id="rzpBtn" href="https://razorpay.me/@laxmithakur7350" target="_blank" rel="noopener">Razorpay se payment karein</a>
+        <div class="hint" style="margin:8px 0 12px">Button dabayein, payment karein, phir wapas yahin aakar niche amount bharein.</div>
+        <label class="l" for="amount">Kitne rupay pay kiye (Rs)</label>
+        <input id="amount" type="tel" inputmode="decimal" placeholder="Amount daalein">
+        <label class="l" for="utr">Razorpay Payment ID (optional)</label>
+        <input id="utr" type="text" autocomplete="off" placeholder="Jaise pay_XXXXXXXXXXXXXX">
+        <div class="hint">Payment ho jaane ke baad Place order dabayein.</div>
+      </div>
+      <label class="pay-opt"><input type="radio" name="pay" value="COD"><span>Cash on delivery<small>Saman milne par paise dein</small></span></label>
+    </div>
+    <button class="main" id="submitBtn" type="submit">Place order</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+</div>
+
+<div id="vDone" class="view">
+  <div class="card done">
+    <div class="ok">&#10003;</div>
+    <h2>Your order done!</h2>
+    <p id="doneTxt">Aapka order jaldi aap tak pahunchega. Dhanyavaad!</p>
+    <button class="main" id="newBtn" type="button">Naya order karein</button>
+  </div>
+  <div class="card"><h2 id="olTitle"></h2><ul class="ol" id="ol"></ul></div>
+</div>
+
+
+<div id="vAdmin" class="view">
+<h1 style="margin-top:8px">Orders ko Excel me download karein</h1>
+<p class="sub">Google Sheet (Form responses) ko CSV me download karke yahan chunein.</p>
+<div class="card"><h2>Step 1: Sheet ki CSV chunein</h2>
+<input type="file" id="a_csv" accept=".csv,text/csv"></div>
+<div class="card"><h2>Step 2: Date / Month chunein</h2>
+<label>Filter</label>
+<select id="a_mode"><option value="all">Sab orders</option><option value="month">Month ke hisab se</option><option value="range">Date se Date tak</option></select>
+<div id="a_bm" style="display:none"><label>Month</label><input type="month" id="a_month"></div>
+<div id="a_br" style="display:none"><label>Shuru ki date</label><input type="date" id="a_from"><label>Aakhri date</label><input type="date" id="a_to"></div>
+<button class="main" id="a_go" disabled>Excel download karein</button>
+<div class="am" id="a_msg"></div></div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+// ===== Orders email par aate hain, aur Google Form (Sheet) me bhi jaate hain =====
+// Google Form ka link aur entry IDs (date Sheet ka Timestamp column deta hai)
+var GFORM={url:"https://docs.google.com/forms/d/e/1FAIpQLScRlb_um2ivSKwcpxaDHw6UCeh9syA8iitM-v7gkPw0ikJUXw/formResponse",f:{when:"",orderNumber:"entry.317594419",name:"entry.755472847",contact:"entry.1031924582",pincode:"entry.1236731943",city:"entry.1909019602",state:"entry.2132153056",house:"entry.100880850",road:"entry.919325758",payment:"entry.1522894206",amount:"entry.1754833911",utr:"entry.1595068249"}};
+var MAIL_URL = "https://formsubmit.co/ajax/tpuniit@gmail.com";
+
+var STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+var $=function(i){return document.getElementById(i)};
+var st=$("state"),KEY="my_orders_v1",busy=false;
+STATES.forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;st.appendChild(o)});
+var paidTap=false;
+$("rzpBtn").addEventListener("click",function(){paidTap=true});
+
+function show(id){["vForm","vDone","vAdmin"].forEach(function(v){$(v).classList.toggle("on",v===id)});window.scrollTo(0,0)}
+function two(n){return n<10?"0"+n:""+n}
+function err(t){$("msg").textContent=t;$("msg").className="msg err"}
+function mine(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function addMine(o){var a=mine();a.push(o);try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}return a}
+function cnt(){var n=mine().length;$("myCnt").textContent=n?"Aapne ab tak "+n+" order kiye hain.":""}
+
+["contact","pincode"].forEach(function(id){$(id).addEventListener("input",function(){this.value=this.value.replace(/[^0-9]/g,"")})});
+$("amount").addEventListener("input",function(){this.value=this.value.replace(/[^0-9.]/g,"")});
+document.querySelectorAll("input[name=pay]").forEach(function(r){r.addEventListener("change",function(){
+  $("payBox").classList.toggle("show",document.querySelector("input[name=pay]:checked").value==="ONLINE")})});
+
+function renderDone(a){
+  $("olTitle").textContent="Aapne ab tak "+a.length+" order kiye hain";
+  var ul=$("ol");ul.textContent="";
+  a.slice().reverse().forEach(function(o){
+    var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("small");
+    b.textContent="Order "+o.orderNumber;
+    s.textContent=o.when+" | "+o.payment+(o.amount?" | Rs "+o.amount:"");
+    li.appendChild(b);li.appendChild(s);ul.appendChild(li);
+  });
+}
+
+$("submitBtn").addEventListener("click",function(){
+  if(busy)return;
+  var p=document.querySelector("input[name=pay]:checked");
+  var d={orderNumber:$("orderNumber").value.trim(),name:$("name").value.trim(),contact:$("contact").value.trim(),
+    pincode:$("pincode").value.trim(),city:$("city").value.trim(),state:st.value,house:$("house").value.trim(),
+    road:$("road").value.trim(),pay:p?p.value:"",amount:$("amount").value.trim(),utr:$("utr").value.trim()};
+  if(!d.orderNumber)return err("Order number daalein.");
+  if(!d.name)return err("Apna naam daalein.");
+  if(!/^[6-9][0-9]{9}$/.test(d.contact))return err("10 digit ka sahi mobile number daalein.");
+  if(!/^[0-9]{6}$/.test(d.pincode))return err("6 digit ka sahi pincode daalein.");
+  if(!d.city)return err("City daalein.");
+  if(!d.state)return err("State chunein.");
+  if(!d.house)return err("House no. / Building name daalein.");
+  if(!d.road)return err("Road name / Area / Colony daalein.");
+  if(!d.pay)return err("Payment ka tarika chunein.");
+  var online=d.pay==="ONLINE";
+  if(online&&!(Number(d.amount)>0))return err("Jitne rupay pay kiye hain wo amount daalein.");
+  if(online&&!paidTap)return err("Pehle 'Razorpay se payment karein' button dabakar payment karein.");
+  $("msg").textContent="";
+  var n=new Date(),when=two(n.getDate())+"-"+two(n.getMonth()+1)+"-"+n.getFullYear()+" "+two(n.getHours())+":"+two(n.getMinutes());
+  var row={when:when,orderNumber:d.orderNumber,name:d.name,contact:d.contact,pincode:d.pincode,city:d.city,state:d.state,
+    house:d.house,road:d.road,payment:online?"Online Payment":"Cash on Delivery",amount:online?d.amount:"",utr:online?d.utr:""};
+  var btn=$("submitBtn");busy=true;btn.disabled=true;btn.textContent="Order bhej rahe hain...";
+  var body={"_subject":"New Order "+row.orderNumber+" - "+row.payment,"_template":"table","_captcha":"false",
+    "Date & Time":when,"Order Number":row.orderNumber,"Name":row.name,"Contact Number":row.contact,"Pincode":row.pincode,
+    "City":row.city,"State":row.state,"House No / Building Name":row.house,"Road Name / Area / Colony":row.road,
+    "Payment Method":row.payment,"Amount Paid (Rs)":row.amount,"Razorpay Payment ID":row.utr};
+  var mail=fetch(MAIL_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.ok}).catch(function(){return false});
+  var sheet=Promise.resolve(false);
+  if(GFORM.url){var fd=new URLSearchParams();for(var k in GFORM.f){if(GFORM.f[k])fd.append(GFORM.f[k],row[k])}
+    sheet=fetch(GFORM.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:fd.toString()})
+      .then(function(){return true}).catch(function(){return false})}
+  Promise.all([mail,sheet]).then(function(r){
+    if(!(r[0]||r[1])){err("Order nahi ja paya. Internet check karke dobara try karein.");return}
+    $("doneTxt").textContent=online?"Payment Rs "+row.amount+" ke sath aapka order ho gaya. Dhanyavaad!":"Cash on Delivery order ho gaya. Saman milne par paise dein. Dhanyavaad!";
+    renderDone(addMine({orderNumber:row.orderNumber,when:when,payment:row.payment,amount:row.amount}));show("vDone");
+  }).then(function(){busy=false;btn.disabled=false;btn.textContent="Place order"});
+});
+$("newBtn").addEventListener("click",function(){paidTap=false;$("f").reset();$("payBox").classList.remove("show");$("msg").textContent="";cnt();show("vForm")});
+(function(){
+var $=function(i){return document.getElementById(i)};
+var rows=[];
+var COLS=[["when","Date & Time",18],["orderNumber","Order Number",16],["name","Name",20],["contact","Mobile Number",15],["pincode","Pincode",10],["city","City",16],["state","State",18],["house","House No / Building",24],["road","Road / Area / Colony",28],["payment","Payment Method",18],["amount","Amount Paid (Rs)",16],["utr","Razorpay Payment ID",24]];
+var ALIAS={when:["when","date & time","date and time"],orderNumber:["ordernumber","order number"],name:["name","full name"],contact:["contact","mobile number","contact number"],pincode:["pincode"],city:["city"],state:["state"],house:["house","house no / building","house no / building name"],road:["road","road / area / colony","road name / area / colony"],payment:["payment","payment method"],amount:["amount","amount paid (rs)"],utr:["utr","razorpay payment id","upi transaction id"]};
+function colIdx(h,k){for(var i=0;i<h.length;i++){if(ALIAS[k].indexOf(h[i])>=0)return i}return -1}
+function parseCSV(t){var r=[],row=[],c="",q=false;t=t.replace(/^\uFEFF/,"");
+ for(var i=0;i<t.length;i++){var ch=t[i];
+  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}
+  else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;row.push(c);c="";if(row.length>1||row[0])r.push(row);row=[]}
+  else c+=ch}
+ if(c||row.length){row.push(c);r.push(row)}return r}
+function parseWhen(w){var m=/^(\d{2})-(\d{2})-(\d{4})/.exec(w||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null}
+$("a_csv").addEventListener("change",function(){var f=this.files[0];if(!f)return;
+ var rd=new FileReader();rd.onload=function(){var t=parseCSV(rd.result);
+  var h=t[0].map(function(x){return x.trim().toLowerCase()});
+  var ti=h.indexOf("timestamp"),dm=true;
+  if(ti>=0)t.slice(1).forEach(function(r){var m=/^(\d{1,2})\/(\d{1,2})\//.exec(r[ti]||"");if(m&&+m[2]>12)dm=false});
+  function tsw(v){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(\d{1,2}):(\d{2})/.exec(v||"");if(!m)return "";
+   var d=dm?m[1]:m[2],mo=dm?m[2]:m[1];function z(n){n=+n;return n<10?"0"+n:""+n}return z(d)+"-"+z(mo)+"-"+m[3]+" "+z(m[4])+":"+m[5]}
+  rows=t.slice(1).map(function(r){var o={};COLS.forEach(function(c){var i=colIdx(h,c[0]);o[c[0]]=i>=0?(r[i]||"").trim():""});if(!o.when&&ti>=0)o.when=tsw(r[ti]);return o})
+   .filter(function(o){return o.orderNumber||o.name});
+  rows.sort(function(a,b){return (parseWhen(a.when)||0)-(parseWhen(b.when)||0)});
+  $("a_go").disabled=!rows.length;
+  $("a_msg").textContent=rows.length?rows.length+" orders mile.":"Is file me koi order nahi mila. Sahi CSV download karke dobara chunein."};
+ rd.readAsText(f)});
+$("a_mode").addEventListener("change",function(){$("a_bm").style.display=this.value=="month"?"block":"none";$("a_br").style.display=this.value=="range"?"block":"none"});
+function pick(){var m=$("a_mode").value;
+ return rows.filter(function(o){var d=parseWhen(o.when);
+  if(m=="all")return true;if(!d)return false;
+  if(m=="month"){var v=$("a_month").value;if(!v)return true;var p=v.split("-");return d.getFullYear()==+p[0]&&d.getMonth()==+p[1]-1}
+  var f=$("a_from").value,t=$("a_to").value;
+  if(f&&d<new Date(f+"T00:00:00"))return false;if(t&&d>new Date(t+"T00:00:00"))return false;return true})}
+$("a_go").addEventListener("click",function(){
+ var data=pick();if(!data.length){$("a_msg").textContent="Is date me koi order nahi hai.";return}
+ var wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("Orders");
+ ws.columns=COLS.map(function(c){return{header:c[1],key:c[0],width:c[2]}});
+ var hr=ws.getRow(1);hr.font={bold:true};hr.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFE8DFF2"}};
+ ws.views=[{state:"frozen",ySplit:1}];
+ var online=0,cash=0,total=0;
+ data.forEach(function(o){var isOn=/online/i.test(o.payment),amt=isOn?parseFloat(o.amount)||0:null;
+  var r=ws.addRow({when:o.when,orderNumber:o.orderNumber,name:o.name,contact:o.contact,pincode:o.pincode,city:o.city,state:o.state,house:o.house,road:o.road,
+   payment:isOn?"Online Payment":"Cash on Delivery",amount:isOn?amt:"",utr:isOn?o.utr:""});
+  ["contact","pincode","orderNumber"].forEach(function(k){r.getCell(k).numFmt="@"});
+  var p=r.getCell("payment");
+  if(isOn){online++;total+=amt;p.font={bold:true,color:{argb:"FF1B7A3D"}};r.getCell("amount").numFmt='"Rs "#,##0.00'}
+  else{cash++;p.font={bold:true,color:{argb:"FFD00000"}}}});
+ var n=ws.addRow({});var t=ws.addRow({name:"Online total",payment:online+" orders",amount:total});
+ t.font={bold:true};t.getCell("amount").numFmt='"Rs "#,##0.00';
+ ws.addRow({name:"Cash orders",payment:cash+" orders"}).font={bold:true,color:{argb:"FFD00000"}};
+ wb.xlsx.writeBuffer().then(function(buf){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  a.download="orders-"+($("a_mode").value=="month"&&$("a_month").value?$("a_month").value:"all")+".xlsx";a.click();
+  $("a_msg").innerHTML=data.length+" orders download ho gaye. Online total: Rs "+total+" | <span class='red'>Cash: "+cash+"</span>"})});
+})();
+function route(){var a=location.hash==="#admin";if(a)show("vAdmin");else if($("vAdmin").classList.contains("on"))show("vForm")}
+window.addEventListener("hashchange",route);route();
+cnt();
+</script>
+</body>
+</html>
